@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автоматизация — Григорий Чу | filtax.ru</title>
+<meta name="description" content="Связки сервисов, CRM, уведомления и отчёты. Автоматизирую рутину, чтобы меньше делать руками.">
+<meta property="og:title" content="Автоматизация — Григорий Чу">
+<meta property="og:description" content="Связки сервисов, CRM, уведомления и отчёты. Автоматизирую рутину, чтобы меньше делать руками.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23FF5A1F'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#EDEDED;font-family:'Manrope',system-ui,sans-serif;color:#141414}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Unbounded',sans-serif;font-weight:600;letter-spacing:-.02em;margin:0;line-height:1.12}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:16px}
+.hl{color:#FF5A1F}
+.page{max-width:1120px;margin:0 auto;padding:24px 16px 40px;display:flex;flex-direction:column;gap:18px}
+.card{background:#fff;border-radius:32px;padding:clamp(26px,3.4vw,46px)}
+.dark{background:#1E1E1E;color:#fff}
+nav{background:#141414;border-radius:999px;padding:10px 12px 10px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{width:34px;height:34px;border-radius:50%;background:#FF5A1F;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:700;font-size:15px}
+.brand .name{color:#fff;font-family:'Unbounded',sans-serif;font-weight:600;font-size:16px}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:600}
+.nav-links a{color:#fff;transition:opacity .2s}.nav-links a:hover{opacity:.7}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;border-radius:999px;padding:13px 24px;transition:.2s;cursor:pointer;white-space:nowrap}
+.btn svg{transition:transform .22s}.btn:hover svg{transform:translateX(3px)}
+.btn-solid{background:#FF5A1F;color:#fff}.btn-solid:hover{background:#D9440E}
+.btn-ghost{border:1.5px solid #141414;color:#141414}.btn-ghost:hover{background:#141414;color:#fff}
+.hero-inner{display:flex;flex-wrap:wrap;gap:44px;align-items:center;margin-top:28px}
+.hero-txt{flex:1 1 360px}
+.back{display:inline-block;color:#FF5A1F;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:26px}
+.hero h1{font-size:clamp(32px,4.6vw,56px)}
+.lead{margin:20px 0 0;font-size:17px;line-height:1.6;color:#3A3A3A;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.trust{display:flex;flex-wrap:wrap;gap:26px;margin-top:28px;padding-top:24px;border-top:1px solid #E2E2E2;font-size:14px;color:#666}
+.trust b{font-family:'Unbounded',sans-serif;font-weight:600;color:#141414;display:block;font-size:18px}
+.hero-img{flex:1 1 380px;border-radius:24px;overflow:hidden;border:1px solid #E2E2E2;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);background:#fff}
+.hero-img .bar{display:flex;align-items:center;gap:6px;padding:12px 16px;background:#F4F4F4;border-bottom:1px solid #E6E6E6}
+.hero-img .bar i{width:11px;height:11px;border-radius:50%;background:#D5D5D5}
+.hero-img .bar .url{margin-left:12px;font-size:12.5px;color:#999;font-weight:600}
+.hero-img .shot{height:370px;overflow:hidden;background:#fafafa}
+.hero-img .shot img{width:100%;display:block}
+/* live browser preview (как в portfolio3) */
+.preview{flex:1 1 420px;border-radius:24px;overflow:hidden;background:#fff;border:1px solid #E2E2E2;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);position:relative}
+.preview .bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#F4F4F4;border-bottom:1px solid #E6E6E6}
+.preview .bar .dots{display:flex;gap:6px}
+.preview .bar .dots i{width:11px;height:11px;border-radius:50%;background:#D5D5D5}
+.preview .bar .url{font-size:12.5px;color:#999;font-weight:600}
+.preview .view{position:relative;height:420px;overflow:hidden}
+.preview .view iframe{position:absolute;top:0;left:0;width:200%;height:200%;transform:scale(.5);transform-origin:top left;border:0;pointer-events:none;background:#fff}
+.preview .cover{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:22px;background:linear-gradient(to top,rgba(20,20,20,.22),transparent 42%);transition:.3s}
+.preview .cover span{background:#fff;color:#141414;font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transition:.3s}
+.preview .cover:hover{background:linear-gradient(to top,rgba(20,20,20,.35),transparent 55%)}
+.preview .cover:hover span{background:#FF5A1F;color:#fff}
+/* phone hero-visual (как в portfolio3) */
+.hero-visual{flex:1 1 400px;background:linear-gradient(160deg,#2A2622,#121010);border-radius:24px;padding:44px 40px 0;display:flex;justify-content:center;position:relative;overflow:hidden;min-height:440px}
+.hero-visual::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(255,90,31,.28);filter:blur(120px);top:-120px;right:-80px;pointer-events:none}
+.hero-visual img{width:62%;max-width:262px;border-radius:26px 26px 0 0;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);position:relative;align-self:flex-end;border:6px solid #000;border-bottom:none}
+.hero-visual .chip{position:absolute;background:#fff;border-radius:14px;padding:11px 15px;box-shadow:0 14px 34px -12px rgba(0,0,0,.5);display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:#141414;z-index:2}
+.hero-visual .chip .ok{width:26px;height:26px;border-radius:50%;background:#1BC47D;display:grid;place-items:center;flex-shrink:0}
+.hero-visual .chip.c1{top:18%;left:4%}
+.hero-visual .chip.c2{bottom:15%;right:4%;color:#FF5A1F}
+@media(max-width:560px){.hero-visual .chip{display:none}}
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.tag{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FF5A1F}
+.shead h2{font-size:clamp(26px,3vw,38px);margin-top:12px}
+.shead .sub{margin:0;max-width:340px;font-size:15px;line-height:1.5;color:#777}
+.dark .shead .sub{color:#BDBDBD}
+.incl{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:22px 30px}
+.iitem{display:flex;gap:14px}
+.iitem .ck{flex:none;width:34px;height:34px;border-radius:50%;background:#FF5A1F;display:flex;align-items:center;justify-content:center}
+.iitem h3{font-size:16px}
+.iitem p{margin:6px 0 0;font-size:14px;line-height:1.5;color:#BDBDBD}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.step{background:#F6F5F2;border-radius:20px;padding:24px}
+.step .idx{font-family:'Unbounded',sans-serif;font-weight:600;color:#FF5A1F;font-size:15px}
+.step h3{font-size:18px;margin-top:12px}
+.step p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#555}
+.flow{display:flex;flex-wrap:wrap;gap:10px}
+.flow .fstep{flex:1 1 150px;display:flex;align-items:center;gap:13px;background:#F6F5F2;border-radius:16px;padding:16px 18px}
+.flow .fn{flex:none;width:30px;height:30px;border-radius:50%;background:#141414;color:#fff;font-family:'Unbounded',sans-serif;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center}
+.flow .fstep:last-child .fn{background:#FF5A1F}
+.flow .ft{font-size:14.5px;font-weight:600;line-height:1.25}
+.flow .ft span{display:block;font-weight:500;font-size:12.5px;color:#777;margin-top:3px}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;align-items:stretch}
+.price{position:relative;border:1px solid #E6E6E6;border-radius:24px;padding:30px;display:flex;flex-direction:column;background:#fff}
+.price.feat{background:#1E1E1E;color:#fff;border-color:transparent}
+.price h3{font-size:20px}
+.price .pd{margin:10px 0 0;font-size:14px;color:#777;min-height:40px;line-height:1.45}
+.price.feat .pd{color:#BDBDBD}
+.price .pricerow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0;padding-bottom:18px;border-bottom:1px solid #E6E6E6}
+.price.feat .pricerow{border-color:#3A3A3A}
+.price .amt{font-family:'Unbounded',sans-serif;font-weight:600;font-size:26px}
+.price .term{font-size:13px;color:#777}
+.price.feat .term{color:#9A9A9A}
+.price ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;flex:1}
+.price li{font-size:14px;display:flex;gap:9px;align-items:flex-start;color:#3A3A3A;line-height:1.4}
+.price.feat li{color:#E6E6E6}
+.price li svg{flex:none;margin-top:1px}
+.price .pbtn{margin-top:26px;justify-content:center;background:#FFE7DD;color:#FF5A1F}
+.price .pbtn:hover{background:#FF5A1F;color:#fff}
+.price.feat .pbtn{background:#FF5A1F;color:#fff}.price.feat .pbtn:hover{background:#fff;color:#FF5A1F}
+.badge{position:absolute;top:-11px;right:22px;background:#FF5A1F;color:#fff;font-size:11.5px;font-weight:700;padding:5px 13px;border-radius:999px}
+.qxlive{background:#1E1E1E;border-radius:28px;padding:clamp(28px,3.4vw,48px);color:#fff;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;position:relative;overflow:hidden}
+.qxlive::before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;background:rgba(255,90,31,.26);filter:blur(130px);top:-170px;right:-110px;pointer-events:none}
+@media(max-width:820px){.qxlive{grid-template-columns:1fr;gap:30px}}
+.qxlive .num{font-size:13px;font-weight:700;color:#FF5A1F;letter-spacing:.04em;position:relative}
+.qxlive h3{font-size:clamp(24px,3vw,34px);margin-top:12px;position:relative}
+.qxlive p{color:#BDBDBD;font-size:16px;line-height:1.6;margin-top:14px;max-width:46ch;position:relative}
+.qxlive .kpis{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px;position:relative}
+.qxlive .kpi .n{font-family:'Unbounded',sans-serif;font-weight:600;font-size:21px;letter-spacing:-.02em}
+.qxlive .kpi .l{font-size:12.5px;color:#9A9A9A;margin-top:5px;max-width:16ch}
+.qxphones{display:flex;gap:16px;justify-content:center;position:relative}
+.qxphones img{width:48%;max-width:210px;border-radius:22px;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -22px rgba(0,0,0,.7);display:block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.qxphones img:first-child{transform:rotate(-3deg)}
+.qxphones img:last-child{transform:rotate(3deg)}
+.qxphones:hover img:first-child{transform:rotate(-1deg) translateY(-4px)}
+.qxphones:hover img:last-child{transform:rotate(1deg) translateY(-4px)}
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.work{display:block;background:#fff;border:1px solid #E6E6E6;border-radius:24px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.work:hover{transform:translateY(-5px);box-shadow:0 30px 60px -30px rgba(0,0,0,.3);border-color:transparent}
+.work .wimg{position:relative;aspect-ratio:16/11;overflow:hidden;background:#F6F5F2}
+.work .wimg img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.work:hover .wimg img{transform:scale(1.04)}
+.work.phone .wimg{background:radial-gradient(circle at 50% 20%,#242424,#141414)}
+.work.phone .wimg img{object-fit:contain;padding:16px;border-radius:14px}
+.work.phone:hover .wimg img{transform:scale(1.03)}
+.work .wtag{position:absolute;top:12px;left:12px;background:rgba(20,20,20,.85);color:#fff;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.work .wlive{position:absolute;top:12px;right:12px;background:#FF5A1F;color:#fff;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px}
+.work .wbody{padding:22px;display:flex;flex-direction:column;gap:8px}
+.work .wcat{font-size:12px;font-weight:700;color:#FF5A1F;letter-spacing:.02em}
+.work .wbody h3{font-size:18px}
+.work .wbody p{margin:0;color:#666;font-size:14px;line-height:1.5}
+.work .wmore{margin-top:4px;font-size:13px;font-weight:700;color:#141414}
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid #E2E2E2}
+.faq summary{list-style:none;cursor:pointer;padding:22px 2px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#FF5A1F;font-size:24px;font-weight:400;line-height:1}
+.faq details[open] summary::after{content:"\2013"}
+.faq .ans{padding:0 2px 22px;color:#555;font-size:15px;line-height:1.65;max-width:64ch}
+.cta-card{text-align:center;overflow:hidden}
+.cta-card h2{font-size:clamp(26px,3.2vw,40px)}
+.cta-card p{margin:14px auto 0;max-width:520px;font-size:16px;line-height:1.55;color:#3A3A3A}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+footer .foot{background:#141414;color:#fff;border-radius:999px;padding:14px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+footer .foot .fb{display:flex;align-items:center;gap:10px}
+footer .foot img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+@media(max-width:640px){
+ .nav-links{display:none}
+ footer .foot{border-radius:24px;justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <section class="card hero">
+    <nav>
+      <div class="nav-links">
+        <a href="index.html#top">Главная</a>
+        <a href="index.html#services">Услуги</a>
+        <a href="index.html#reviews">Отзывы</a>
+      </div>
+      <a href="index.html" class="brand"><span class="logo">F</span><span class="name">filtax<span class="hl">.ru</span></span></a>
+      <a href="#contact" class="btn btn-solid">Связаться</a>
+    </nav>
+    <div class="hero-inner">
+      <div class="hero-txt">
+        <a href="index.html#services" class="back">← Услуги · Процессы</a>
+        <h1>Автоматизация <span class='hl'>рутины и процессов</span></h1>
+        <p class="lead">Связки сервисов, CRM, уведомления, отчёты и парсинг. Автоматизирую рутинные процессы, чтобы вы и команда меньше делали вручную.</p>
+        <div class="cta">
+          <a href="#contact" class="btn btn-solid">Обсудить проект <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#pricing" class="btn btn-ghost">Цены и сроки</a>
+        </div>
+        <div class="trust"><span><b>−часы</b>ручной работы</span><span><b>CRM</b>и сервисы</span><span><b>24/7</b>работает само</span></div>
+      </div>
+      <div class="hero-visual"><div class="chip c1"><span class="ok"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg></span>Отчёт готов</div><div class="chip c2">−3 часа рутины</div><img src="img/bot-subtick.png" alt="Пример работы — Автоматизация"></div>
+    </div>
+  </section>
+
+  <section class="card dark">
+    <div class="shead">
+      <div><div class="tag">Что входит</div><h2>Полный цикл <span class="hl">под ключ</span></h2></div>
+      <p class="sub">Собираю из ваших сервисов единый механизм, который работает без вас.</p>
+    </div>
+    <div class="incl"><div class="iitem"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg></span><div><h3>Связки сервисов</h3><p>Соединяю сайты, таблицы, боты и CRM между собой.</p></div></div>
+<div class="iitem"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg></span><div><h3>Интеграция с CRM</h3><p>Заявки, сделки и статусы без ручного переноса.</p></div></div>
+<div class="iitem"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg></span><div><h3>Авто-уведомления</h3><p>Telegram, почта, SMS по событию.</p></div></div>
+<div class="iitem"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg></span><div><h3>Отчёты и дашборды</h3><p>Данные собираются и показываются сами.</p></div></div>
+<div class="iitem"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg></span><div><h3>Парсинг и выгрузки</h3><p>Сбор данных с сайтов и в нужный формат.</p></div></div>
+<div class="iitem"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg></span><div><h3>Боты-помощники</h3><p>Фоновые задачи и напоминания по расписанию.</p></div></div></div>
+  </section>
+
+  <section class="card"><div class="shead"><div><div class="tag">Примеры работ</div><h2>Реальные <span class="hl">проекты, а не макеты</span></h2></div><p class="sub">С оплатами, реальной нагрузкой и поддержкой после запуска.</p></div><div class="works"><a class="work" href="#contact"><div class="wimg"><span class="wtag">Связка</span><img src="img/automation-full.png" alt="CRM + уведомления" loading="lazy"></div><div class="wbody"><span class="wcat">CRM · уведомления</span><h3>CRM + уведомления</h3><p>Заявки падают в CRM и сразу прилетают в Telegram.</p><span class="wmore">Обсудить похожий проект →</span></div></a>
+<a class="work" href="#contact"><div class="wimg"><span class="wtag">Дашборд</span><img src="img/saas-full.png" alt="Дашборд отчётов" loading="lazy"></div><div class="wbody"><span class="wcat">Отчёты</span><h3>Дашборд отчётов</h3><p>Данные собираются и показываются автоматически.</p><span class="wmore">Обсудить похожий проект →</span></div></a>
+<a class="work phone" href="#contact"><div class="wimg"><span class="wtag">Бот</span><img src="img/bot-subtick.png" alt="SubTick" loading="lazy"></div><div class="wbody"><span class="wcat">Напоминания</span><h3>SubTick</h3><p>Напоминания и расчёты по расписанию без вас.</p><span class="wmore">Обсудить похожий проект →</span></div></a></div></section>
+
+  <section class="card" id="pricing">
+    <div class="shead">
+      <div><div class="tag">Форматы и цены</div><h2>Ориентир по стоимости — <span class="hl">точная после брифа</span></h2></div>
+      <p class="sub">Фиксируем объём и срок до старта. Без сюрпризов в процессе.</p>
+    </div>
+    <div class="pricing"><div class="price"><h3>Одна связка</h3><p class="pd">Автоматизация одного процесса.</p><div class="pricerow"><div class="amt">от 6 000 ₽</div></div><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg> Связка 2–3 сервисов</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg> Уведомления</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg> Инструкция по работе</li></ul><a href="#contact" class="btn pbtn">Выбрать</a></div>
+<div class="price feat"><span class="badge">Популярно</span><h3>Пакет автоматизаций</h3><p class="pd">Несколько процессов сразу.</p><div class="pricerow"><div class="amt">от 20 000 ₽</div></div><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg> 3–5 связок</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg> Интеграция с CRM</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg> Отчёты и дашборд</li></ul><a href="#contact" class="btn pbtn">Выбрать</a></div>
+<div class="price"><h3>Под ключ</h3><p class="pd">Автоматизация отдела/бизнеса.</p><div class="pricerow"><div class="amt">от 40 000 ₽</div></div><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg> Карта всех процессов</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg> Кастомные скрипты и боты</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg> Поддержка и развитие</li></ul><a href="#contact" class="btn pbtn">Выбрать</a></div></div>
+  </section>
+
+  <section class="card">
+    <div class="shead" style="justify-content:center;text-align:center">
+      <div style="margin:0 auto"><div class="tag">Частые вопросы</div><h2>Коротко о <span class="hl">важном</span></h2></div>
+    </div>
+    <div class="faq"><details open><summary>Какие сервисы можно связать?</summary><div class="ans">Почти любые: CRM, Google-таблицы, сайты, Telegram, почту, платёжки. Если есть API или экспорт — свяжу. Там, где готовых интеграций нет, пишу свой скрипт.</div></details>
+<details><summary>Что с доменом, хостингом и запуском?</summary><div class="ans">Помогаю с покупкой домена, настройкой хостинга и публикацией. Всё будет работать «под ключ», а не лежать архивом на диске.</div></details>
+<details><summary>А если нужно поправить что-то после запуска?</summary><div class="ans">Остаюсь на связи. Мелкие правки после сдачи — без проблем, крупные доработки обсуждаем отдельно.</div></details>
+<details><summary>Кому принадлежит код и доступы?</summary><div class="ans">Всё передаю вам: исходники, доступы к хостингу, панели и ботам. Вы — полноценный владелец продукта.</div></details></div>
+  </section>
+
+  <section class="card cta-card" id="contact">
+    <h2>Избавим вас от рутины?<br><span class="hl">Давайте обсудим</span></h2>
+    <p>Напишите пару слов о задаче — подскажу решение и оценю стоимость. Бесплатно. Отвечаю в течение дня.</p>
+    <div class="pills">
+      <a href="https://t.me/GrigoriyChu" class="btn btn-solid">Написать в Telegram</a>
+      <a href="tel:+79002709555" class="btn btn-ghost">+7 900 270-95-55</a>
+      <a href="mailto:blackwhite8990@yandex.ru" class="btn btn-ghost">blackwhite8990@yandex.ru</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <span class="fb"><img src="img/grigoriy.jpg" alt=""><b>Григорий Чу</b> <span style="color:#BDBDBD">IT-специалист</span></span>
+      <span style="color:#BDBDBD">© 2026 filtax.ru</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
